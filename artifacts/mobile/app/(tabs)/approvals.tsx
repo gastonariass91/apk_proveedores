@@ -10,16 +10,16 @@ import { useColors } from '@/hooks/useColors';
 import { ApprovalCard } from '@/components/ApprovalCard';
 import { EmptyState } from '@/components/EmptyState';
 import { getApprovals } from '@/services/mockApi';
-import type { Approval, ApprovalType } from '@/types';
+import type { Approval } from '@/types';
 
 const FILTERS: { label: string; value: string }[] = [
   { label: 'Todos', value: 'all' },
   { label: 'Urgentes', value: 'urgent' },
-  { label: 'Requerimientos', value: 'Requerimiento' },
+  { label: 'Requer.', value: 'Requerimiento' },
   { label: 'OC', value: 'Orden de Compra' },
   { label: 'Facturas', value: 'Factura' },
-  { label: 'Proveedores', value: 'provider' },
-  { label: 'Licitaciones', value: 'Licitación' },
+  { label: 'Proveed.', value: 'provider' },
+  { label: 'Licitac.', value: 'Licitación' },
 ];
 
 export default function ApprovalsScreen() {
@@ -91,30 +91,33 @@ export default function ApprovalsScreen() {
         </View>
       </View>
 
-      {/* Filters */}
-      <FlatList
-        horizontal
-        data={FILTERS}
-        keyExtractor={(item) => item.value}
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={styles.filterList}
-        renderItem={({ item }) => (
-          <TouchableOpacity
-            onPress={() => setFilter(item.value)}
-            style={[
-              styles.filterChip,
-              {
-                backgroundColor: filter === item.value ? colors.primary : colors.muted,
-                borderColor: filter === item.value ? colors.primary : colors.border,
-              },
-            ]}
-          >
-            <Text style={[styles.filterText, { color: filter === item.value ? '#fff' : colors.mutedForeground }]}>
-              {item.label}
-            </Text>
-          </TouchableOpacity>
-        )}
-      />
+      {/* Filters — fixed height prevents vertical expansion on Android */}
+      <View style={styles.filterRow}>
+        <FlatList
+          horizontal
+          data={FILTERS}
+          keyExtractor={(item) => item.value}
+          showsHorizontalScrollIndicator={false}
+          contentContainerStyle={styles.filterList}
+          style={styles.filterScroll}
+          renderItem={({ item }) => (
+            <TouchableOpacity
+              onPress={() => setFilter(item.value)}
+              style={[
+                styles.filterChip,
+                {
+                  backgroundColor: filter === item.value ? colors.primary : colors.muted,
+                  borderColor: filter === item.value ? colors.primary : colors.border,
+                },
+              ]}
+            >
+              <Text style={[styles.filterText, { color: filter === item.value ? '#fff' : colors.mutedForeground }]}>
+                {item.label}
+              </Text>
+            </TouchableOpacity>
+          )}
+        />
+      </View>
 
       {/* List */}
       <FlatList
@@ -123,7 +126,6 @@ export default function ApprovalsScreen() {
         contentContainerStyle={[styles.list, { paddingBottom: insets.bottom + 90 }]}
         showsVerticalScrollIndicator={false}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor={colors.primary} />}
-        scrollEnabled={!!filtered.length}
         renderItem={({ item }) => (
           <ApprovalCard
             approval={item}
@@ -175,13 +177,18 @@ const styles = StyleSheet.create({
     borderWidth: 1,
   },
   searchInput: { flex: 1, fontSize: 15, fontFamily: 'Inter_400Regular' },
-  filterList: { paddingHorizontal: 20, paddingBottom: 12, gap: 8 },
+  // Wrapper prevents the horizontal FlatList from stretching vertically
+  filterRow: { height: 46 },
+  filterScroll: { flex: 1 },
+  filterList: { paddingHorizontal: 20, alignItems: 'center', gap: 8 },
   filterChip: {
+    height: 32,
     paddingHorizontal: 14,
-    paddingVertical: 7,
-    borderRadius: 20,
+    borderRadius: 16,
     borderWidth: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   filterText: { fontSize: 13, fontFamily: 'Inter_500Medium' },
-  list: { paddingHorizontal: 20, paddingTop: 4 },
+  list: { paddingHorizontal: 20, paddingTop: 8 },
 });
