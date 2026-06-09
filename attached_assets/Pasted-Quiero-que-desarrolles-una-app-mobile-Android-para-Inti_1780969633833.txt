@@ -1,0 +1,374 @@
+Quiero que desarrolles una app mobile Android para Intiza, usando React Native + Expo, pensada para generar una APK.
+
+Contexto del producto:
+Intiza es una plataforma web SaaS para Gestión de Proveedores y procesos Procure-to-Pay. La app mobile NO debe ser para proveedores. Debe estar enfocada exclusivamente en usuarios internos de la empresa: aprobadores, compradores, requirentes, gerentes, cuentas a pagar y evaluadores.
+
+Objetivo de la app:
+Crear una primera versión funcional de “Intiza Mobile”, una app para que usuarios internos puedan gestionar desde el celular:
+
+- aprobaciones pendientes
+- seguimiento de procesos P2P
+- consulta de proveedores, OC, facturas, contratos y requerimientos
+- alertas importantes
+- chatbot de IA conectado a un MCP del sistema
+
+Stack requerido:
+
+- React Native
+- Expo
+- TypeScript
+- Expo Router
+- AsyncStorage para persistencia local
+- Diseño mobile-first
+- Preparado para build APK con EAS Build
+- Código ordenado, modular y escalable
+
+La app debe estar preparada para conectarse luego a APIs reales y a un MCP real, pero por ahora debe funcionar con datos mock.
+
+Estructura sugerida:
+
+- app/
+  - _layout.tsx
+  - index.tsx
+  - login.tsx
+  - approvals.tsx
+  - approval-detail/[id].tsx
+  - explore.tsx
+  - purchase-orders.tsx
+  - invoices.tsx
+  - suppliers.tsx
+  - contracts.tsx
+  - requirements.tsx
+  - assistant.tsx
+  - settings.tsx
+- components/
+  - AppHeader.tsx
+  - AppCard.tsx
+  - AppButton.tsx
+  - StatusBadge.tsx
+  - MetricCard.tsx
+  - ApprovalCard.tsx
+  - ChatBubble.tsx
+  - EmptyState.tsx
+- services/
+  - mockApi.ts
+  - mcpClient.ts
+  - authService.ts
+- storage/
+  - localStorage.ts
+- types/
+  - index.ts
+- constants/
+  - colors.ts
+  - mockData.ts
+
+Diseño:
+Usar una estética profesional, moderna y limpia.
+Colores principales:
+
+- Azul Intiza: #003CFF o similar
+- Fondo claro: #F6F8FB
+- Texto principal: #1F2937
+- Estados:
+  - Pendiente: amarillo
+  - Aprobado: verde
+  - Rechazado: rojo
+  - En proceso: azul
+  - Bloqueado: naranja/rojo
+
+La navegación debe ser simple:
+
+- Home
+- Aprobaciones
+- Explorar
+- Asistente IA
+- Configuración
+
+Funcionalidades de la V1:
+
+1. Login
+   Crear pantalla de login mock.
+   Campos:
+
+- email
+- contraseña
+
+Al iniciar sesión, guardar usuario mock en AsyncStorage.
+El usuario debe tener:
+
+- nombre
+- rol
+- empresa
+- permisos
+
+2. Home / Dashboard ejecutivo
+   Crear una pantalla principal con:
+
+- saludo al usuario
+- resumen de pendientes
+- alertas importantes
+- métricas rápidas
+
+Cards sugeridas:
+
+- Pendientes de aprobación
+- OC pendientes
+- Facturas bloqueadas
+- Contratos por vencer
+- Proveedores con documentación vencida
+
+También mostrar una sección “Prioridad de hoy” con 3 tareas relevantes.
+
+3. Centro de aprobaciones
+   Crear una bandeja de aprobaciones internas.
+   Debe incluir distintos tipos de objetos:
+
+- Requerimiento
+- Presupuesto
+- Orden de Compra
+- Factura
+- Alta de Proveedor
+- Actualización de Proveedor
+- Recepción
+- Licitación / Adjudicación
+- Evaluación de Proveedor
+
+Cada card debe mostrar:
+
+- tipo
+- número o identificador
+- proveedor o solicitante
+- monto si aplica
+- estado
+- urgencia
+- fecha límite
+- breve descripción
+
+Filtros:
+
+- Todos
+- Urgentes
+- Requerimientos
+- OC
+- Facturas
+- Proveedores
+- Contratos
+
+4. Detalle de aprobación
+   Al tocar una aprobación, mostrar:
+
+- título
+- tipo de aprobación
+- solicitante
+- proveedor
+- monto
+- centro de costo
+- fecha
+- estado
+- descripción
+- adjuntos mock
+- historial del workflow
+- comentarios
+
+Acciones:
+
+- Aprobar
+- Rechazar
+- Solicitar aclaración
+
+Para rechazar o pedir aclaración, pedir motivo obligatorio.
+Para aprobar, pedir confirmación.
+Registrar la acción localmente y actualizar el estado.
+
+5. Explorar
+   Crear pantalla para consultar entidades principales:
+
+- Proveedores
+- Órdenes de Compra
+- Facturas
+- Contratos
+- Requerimientos
+
+Debe tener buscador.
+Cada sección puede mostrar datos mock.
+
+6. Órdenes de compra
+   Listado de OC con:
+
+- número
+- proveedor
+- monto
+- estado
+- fecha
+- pendiente de recepción
+- pendiente de facturación
+
+Detalle simple:
+
+- líneas mock
+- estado de entrega
+- estado de facturación
+- trazabilidad
+
+7. Facturas
+   Listado de facturas con:
+
+- número
+- proveedor
+- monto
+- estado
+- OC asociada
+- estado de matching
+
+Estados posibles:
+
+- Informada
+- En aprobación
+- Aprobada
+- Contabilizada
+- Bloqueada por mismatch
+- Rechazada
+
+Detalle:
+
+- datos principales
+- OC relacionada
+- recepción relacionada
+- explicación del matching
+- adjuntos mock PDF/XML
+
+8. Proveedores
+   Listado de proveedores con:
+
+- nombre
+- ID fiscal
+- estado
+- score
+- documentación
+- alertas
+
+Detalle:
+
+- datos principales
+- contratos
+- facturas abiertas
+- pagos recientes
+- documentación vencida o por vencer
+- evaluaciones
+
+9. Contratos
+   Listado de contratos con:
+
+- proveedor
+- nombre del contrato
+- vigencia
+- estado
+- días para vencimiento
+
+Destacar contratos por vencer.
+
+10. Requerimientos
+    Listado de requerimientos con:
+
+- número
+- solicitante
+- área
+- estado
+- artículos solicitados
+- trazabilidad hasta OC/factura si existe
+
+11. Asistente IA conectado a MCP
+    Crear una pantalla de chatbot llamada “Asistente Intiza”.
+
+Por ahora debe funcionar con respuestas mock, pero dejar preparada la arquitectura para conectar con un MCP real.
+
+Crear servicio services/mcpClient.ts con funciones como:
+
+- getPendingApprovals()
+- summarizeApproval(id)
+- explainInvoiceMismatch(invoiceId)
+- getSupplierRiskSummary(supplierId)
+- searchPurchaseOrders(query)
+- askAssistant(message)
+
+El chatbot debe poder responder ejemplos como:
+
+- “Qué tengo pendiente de aprobar?”
+- “Mostrame las OC urgentes”
+- “Qué facturas están bloqueadas?”
+- “Resumime esta OC antes de aprobarla”
+- “Por qué esta factura no matchea?”
+- “Qué proveedores tienen documentación vencida?”
+- “Qué contratos vencen este mes?”
+
+La respuesta del asistente debe ser clara, breve y accionable.
+Cuando la pregunta implique una acción sensible, como aprobar o rechazar, el asistente debe pedir confirmación antes de ejecutar.
+
+12. Botón de IA contextual
+    En las pantallas de detalle, agregar botones como:
+
+- “Resumir con IA”
+- “Explicar riesgo”
+- “Explicar mismatch”
+- “Sugerir decisión”
+
+Por ahora deben usar respuestas mock.
+
+13. Notificaciones
+    Simular notificaciones dentro de la app.
+    Crear sección de alertas con:
+
+- nueva aprobación pendiente
+- contrato por vencer
+- factura bloqueada
+- proveedor con documentación vencida
+- licitación próxima a cerrar
+
+Dejar preparada la estructura para usar Expo Notifications más adelante.
+
+14. Seguridad y permisos
+    Implementar permisos mock por rol.
+    Roles sugeridos:
+
+- Aprobador
+- Comprador
+- Gerente
+- Cuentas a Pagar
+- Evaluador
+- Administrador
+
+Cada usuario solo debe ver acciones compatibles con su rol.
+No implementar administración avanzada de roles en mobile.
+
+15. APK / Build
+    Configurar:
+
+- app.json o app.config.ts
+- eas.json
+- package.json
+
+Agregar perfil preview para generar APK Android:
+android.buildType = "apk"
+
+Incluir README con:
+
+- cómo correr en Replit
+- cómo correr con Expo Go
+- cómo generar APK
+- comandos EAS
+
+Comandos esperados:
+npm install
+npx expo start
+npx eas login
+npx eas build -p android --profile preview
+
+Criterios importantes:
+
+- La app debe sentirse como un producto real, no como demo básica.
+- Priorizar UX rápida para usuarios internos.
+- No incluir funcionalidades para proveedores.
+- No replicar toda la web.
+- Mobile debe enfocarse en aprobar, consultar, monitorear y usar IA.
+- Usar datos mock completos y realistas.
+- Dejar TODO preparado para reemplazar mockApi y mcpClient por APIs reales.

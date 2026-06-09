@@ -1,0 +1,40 @@
+const colors = {
+  light: {
+    text: "#1F2937",
+    tint: "#003CFF",
+    background: "#F6F8FB",
+    foreground: "#1F2937",
+    card: "#FFFFFF",
+    cardForeground: "#1F2937",
+    primary: "#003CFF",
+    primaryForeground: "#FFFFFF",
+    secondary: "#EEF2FF",
+    secondaryForeground: "#1F2937",
+    muted: "#F3F4F6",
+    mutedForeground: "#6B7280",
+    accent: "#EEF2FF",
+    accentForeground: "#003CFF",
+    destructive: "#EF4444",
+    destructiveForeground: "#FFFFFF",
+    border: "#E5E7EB",
+    input: "#E5E7EB",
+    // Status colors
+    pending: "#F59E0B",
+    pendingBg: "#FFFBEB",
+    approved: "#10B981",
+    approvedBg: "#ECFDF5",
+    rejected: "#EF4444",
+    rejectedBg: "#FEF2F2",
+    inProcess: "#3B82F6",
+    inProcessBg: "#EFF6FF",
+    blocked: "#F97316",
+    blockedBg: "#FFF7ED",
+    // Urgency
+    urgencyHigh: "#EF4444",
+    urgencyMed: "#F59E0B",
+    urgencyLow: "#10B981",
+  },
+  radius: 12,
+};
+
+export default colors;
