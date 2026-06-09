@@ -19,10 +19,10 @@ export function StatusBadge({ status, size = 'md' }: StatusBadgeProps) {
       case 'En proceso': return { bg: colors.inProcessBg, text: colors.inProcess };
       case 'Bloqueado':
       case 'Bloqueada por mismatch': return { bg: colors.blockedBg, text: colors.blocked };
-      case 'Informada': return { bg: '#F3F4F6', text: '#6B7280' };
+      case 'Informada': return { bg: colors.muted, text: colors.mutedForeground };
       case 'Contabilizada': return { bg: colors.approvedBg, text: colors.approved };
       case 'En aprobación': return { bg: colors.inProcessBg, text: colors.inProcess };
-      case 'Cerrada': return { bg: '#F3F4F6', text: '#6B7280' };
+      case 'Cerrada': return { bg: colors.muted, text: colors.mutedForeground };
       case 'Por vencer': return { bg: colors.blockedBg, text: colors.blocked };
       case 'Vigente': return { bg: colors.approvedBg, text: colors.approved };
       case 'Vencida': return { bg: colors.rejectedBg, text: colors.rejected };
@@ -30,7 +30,8 @@ export function StatusBadge({ status, size = 'md' }: StatusBadgeProps) {
       case 'Bloqueado (supplier)':
       case 'Inactivo': return { bg: colors.rejectedBg, text: colors.rejected };
       case 'En homologación': return { bg: colors.pendingBg, text: colors.pending };
-      default: return { bg: '#F3F4F6', text: '#6B7280' };
+      case 'Match OK': return { bg: colors.approvedBg, text: colors.approved };
+      default: return { bg: colors.muted, text: colors.mutedForeground };
     }
   };
 

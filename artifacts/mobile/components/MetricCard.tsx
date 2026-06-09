@@ -22,9 +22,11 @@ export function MetricCard({ label, value, icon, accent, alert, onPress }: Metri
       activeOpacity={0.75}
       style={[styles.card, { backgroundColor: colors.card, borderColor: colors.border }]}
     >
-      <View style={[styles.iconWrap, { backgroundColor: accentColor + '18' }]}>
+      <View style={[styles.iconWrap, { backgroundColor: accentColor + '20' }]}>
         <Feather name={icon} size={20} color={accentColor} />
-        {alert && value > 0 && <View style={[styles.alertDot, { backgroundColor: colors.rejected }]} />}
+        {alert && value > 0 && (
+          <View style={[styles.alertDot, { backgroundColor: colors.rejected, borderColor: colors.card }]} />
+        )}
       </View>
       <Text style={[styles.value, { color: colors.foreground }]}>{value}</Text>
       <Text style={[styles.label, { color: colors.mutedForeground }]} numberOfLines={2}>
@@ -43,10 +45,10 @@ const styles = StyleSheet.create({
     borderWidth: 1,
     gap: 8,
     shadowColor: '#000',
-    shadowOffset: { width: 0, height: 1 },
-    shadowOpacity: 0.05,
-    shadowRadius: 4,
-    elevation: 2,
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.2,
+    shadowRadius: 8,
+    elevation: 4,
   },
   iconWrap: {
     width: 40,
@@ -63,7 +65,6 @@ const styles = StyleSheet.create({
     height: 10,
     borderRadius: 5,
     borderWidth: 2,
-    borderColor: '#fff',
   },
   value: {
     fontSize: 28,

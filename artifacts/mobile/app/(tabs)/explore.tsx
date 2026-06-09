@@ -73,11 +73,11 @@ export default function ExploreScreen() {
           <Text style={[styles.sectionLabel, { color: colors.mutedForeground }]}>Categorías</Text>
           <View style={styles.categoryGrid}>
             {[
-              { label: 'Órdenes de Compra', icon: 'shopping-bag' as const, route: '/purchase-orders', color: colors.inProcess },
+              { label: 'Compras', icon: 'shopping-bag' as const, route: '/purchase-orders', color: colors.inProcess },
               { label: 'Facturas', icon: 'file-text' as const, route: '/invoices', color: colors.blocked },
               { label: 'Proveedores', icon: 'users' as const, route: '/suppliers', color: colors.approved },
               { label: 'Contratos', icon: 'paperclip' as const, route: '/contracts', color: colors.primary },
-              { label: 'Requerimientos', icon: 'clipboard' as const, route: '/requirements', color: '#8B5CF6' },
+              { label: 'Requerimientos', icon: 'clipboard' as const, route: '/requirements', color: '#A78BFA' },
               { label: 'Aprobaciones', icon: 'check-circle' as const, route: '/(tabs)/approvals', color: colors.pending },
             ].map((item) => (
               <TouchableOpacity

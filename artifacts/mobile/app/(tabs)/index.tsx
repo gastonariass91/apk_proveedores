@@ -77,7 +77,7 @@ export default function HomeScreen() {
       {/* Alert banner */}
       {(metrics?.blockedInvoices ?? 0) > 0 && (
         <TouchableOpacity
-          style={[styles.alertBanner, { backgroundColor: '#FEF2F2', borderColor: colors.rejected + '40' }]}
+          style={[styles.alertBanner, { backgroundColor: colors.rejectedBg, borderColor: colors.rejected + '40' }]}
           onPress={() => router.push('/invoices')}
         >
           <Feather name="alert-triangle" size={16} color={colors.rejected} />
@@ -215,7 +215,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
     borderWidth: 2,
-    borderColor: '#fff',
   },
   badgeText: { color: '#fff', fontSize: 10, fontFamily: 'Inter_700Bold' },
   alertBanner: {

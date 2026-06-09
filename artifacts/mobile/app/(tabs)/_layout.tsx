@@ -18,19 +18,19 @@ function NativeTabLayout() {
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="approvals">
         <Icon sf={{ default: "checkmark.circle", selected: "checkmark.circle.fill" }} />
-        <Label>Aprobaciones</Label>
+        <Label>Aprobar</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="explore">
-        <Icon sf={{ default: "magnifyingglass.circle", selected: "magnifyingglass.circle.fill" }} />
-        <Label>Explorar</Label>
+        <Icon sf={{ default: "square.grid.2x2", selected: "square.grid.2x2.fill" }} />
+        <Label>Módulos</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="assistant">
         <Icon sf={{ default: "brain.head.profile", selected: "brain.head.profile" }} />
-        <Label>Asistente</Label>
+        <Label>IA</Label>
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="settings">
         <Icon sf={{ default: "gearshape", selected: "gearshape.fill" }} />
-        <Label>Config.</Label>
+        <Label>Ajustes</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
   );
@@ -38,10 +38,8 @@ function NativeTabLayout() {
 
 function ClassicTabLayout() {
   const colors = useColors();
-  const colorScheme = useColorScheme();
-  const isDark = colorScheme === "dark";
   const isIOS = Platform.OS === "ios";
-  const isWeb = Platform.OS === "web";
+  const isAndroid = Platform.OS === "android";
 
   return (
     <Tabs
@@ -51,32 +49,30 @@ function ClassicTabLayout() {
         headerShown: false,
         tabBarStyle: {
           position: "absolute",
-          backgroundColor: isIOS ? "transparent" : colors.background,
+          backgroundColor: colors.card,
           borderTopWidth: 1,
           borderTopColor: colors.border,
           elevation: 0,
-          ...(isWeb ? { height: 64 } : {}),
+          height: isAndroid ? 62 : 84,
+          paddingBottom: isAndroid ? 10 : 28,
+          paddingTop: 8,
         },
         tabBarLabelStyle: {
           fontSize: 10,
           fontFamily: "Inter_500Medium",
-          marginBottom: 2,
         },
         tabBarBackground: () =>
           isIOS ? (
             <BlurView
-              intensity={100}
-              tint={isDark ? "dark" : "light"}
-              style={StyleSheet.absoluteFill}
+              intensity={80}
+              tint="dark"
+              style={[StyleSheet.absoluteFill, { backgroundColor: colors.card }]}
             />
-          ) : isWeb ? (
+          ) : (
             <View
-              style={[
-                StyleSheet.absoluteFill,
-                { backgroundColor: colors.background },
-              ]}
+              style={[StyleSheet.absoluteFill, { backgroundColor: colors.card }]}
             />
-          ) : null,
+          ),
       }}
     >
       <Tabs.Screen
@@ -94,7 +90,7 @@ function ClassicTabLayout() {
       <Tabs.Screen
         name="approvals"
         options={{
-          title: "Aprobaciones",
+          title: "Aprobar",
           tabBarIcon: ({ color }) =>
             isIOS ? (
               <SymbolView name="checkmark.circle" tintColor={color} size={22} />
@@ -106,7 +102,7 @@ function ClassicTabLayout() {
       <Tabs.Screen
         name="explore"
         options={{
-          title: "Explorar",
+          title: "Módulos",
           tabBarIcon: ({ color }) =>
             isIOS ? (
               <SymbolView name="square.grid.2x2" tintColor={color} size={22} />
@@ -118,7 +114,7 @@ function ClassicTabLayout() {
       <Tabs.Screen
         name="assistant"
         options={{
-          title: "Asistente",
+          title: "IA",
           tabBarIcon: ({ color }) =>
             isIOS ? (
               <SymbolView name="cpu" tintColor={color} size={22} />
@@ -130,7 +126,7 @@ function ClassicTabLayout() {
       <Tabs.Screen
         name="settings"
         options={{
-          title: "Config.",
+          title: "Ajustes",
           tabBarIcon: ({ color }) =>
             isIOS ? (
               <SymbolView name="gearshape" tintColor={color} size={22} />
